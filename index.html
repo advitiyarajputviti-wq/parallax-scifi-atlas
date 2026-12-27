@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARALLAX — The Global Atlas of Human Science Fiction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Era & culture-specific sci-fi typography pairings -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;700&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;700&family=Syne:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mood="dark">
+  <div class="grain" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <a href="#top" class="brand">
+      <span class="brand-mark"></span>
+      <span>PARALLAX</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#immersive">World</a>
+      <a href="#game">Play</a>
+      <a href="#atlas">Global Atlas</a>
+      <a href="#timeline">160 CE → Now</a>
+      <a href="#punks">The -Punks</a>
+    </nav>
+    <div class="nav-actions">
+      <span id="mood-badge" class="mood-badge">Dark · Mythic</span>
+      <button id="artifact-btn" class="artifact-pill" title="Hidden reader artifacts">
+        <span class="artifact-dot"></span>
+        <span id="artifact-count">0/8 Artifacts</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- WORLD SELECTOR DOCK -->
+  <div id="top" class="world-dock" role="tablist" aria-label="Choose a sci-fi world to immerse in">
+    <span class="dock-label">Immerse In →</span>
+    <div id="world-chips" style="display:flex;gap:0.55rem;"></div>
+  </div>
+
+  <!-- HERO CINEMA STAGE -->
+  <section id="immersive" class="hero">
+    <div id="hero-bg-img" class="hero-bg-img"></div>
+    <canvas id="hero-canvas" class="hero-canvas"></canvas>
+    <div class="hero-scrim"></div>
+
+    <!-- Secret hidden interactive glyph positioned subtly in the active world -->
+    <button id="hero-secret" class="secret-glyph" title="Inspect anomaly" aria-label="Hidden artifact clue">✦</button>
+
+    <div class="hero-content" id="hero-content">
+      <div class="hero-eyebrow"><span class="line"></span><span id="hero-origin">USA · 1965</span></div>
+      <h1 id="hero-title" class="hero-title">Arrakis</h1>
+      <div id="hero-subtitle" class="hero-subtitle">Desertpunk · Spice Opera · Ecological Epic</div>
+      <p id="hero-tagline" class="hero-tagline">Walk without rhythm, and you won’t attract the worm.</p>
+      <p id="hero-desc" class="hero-desc"></p>
+      <div class="hero-cta-row">
+        <a href="#game" class="btn btn-primary">▶ Enter Mini-Game</a>
+        <button id="hero-score-btn" class="btn btn-outline">♪ Ignite Hans-Zimmer Score</button>
+      </div>
+    </div>
+
+    <div id="hero-metrics" class="hero-metrics"></div>
+  </section>
+
+  <!-- CULTURAL DOSSIER — STORY OVERVIEW, CURIOSITY HOOK & "START HERE" GUIDE -->
+  <section class="section">
+    <div class="section-inner">
+      <!-- First-time visitor Sci-Fi 101 strip -->
+      <div class="primer-bar">
+        <div class="primer-label">New to Sci-Fi?</div>
+        <p class="primer-text">Science fiction isn’t just lasers and robots — it is humanity’s sandbox for asking <strong>“What if?”</strong> about love, power, nature, and who we might become next. Pick any world above to sample its story, score, and game — no prior knowledge needed.</p>
+      </div>
+
+      <!-- Irresistible Curiosity Hook -->
+      <div class="hook-banner">
+        <span class="hook-tag">The Big “What If?”</span>
+        <p id="dossier-hook" class="hook-text"></p>
+      </div>
+
+      <div class="dossier-grid editorial-grid">
+        <div class="dossier-card">
+          <div class="section-kicker">Spoiler-Free Story Overview</div>
+          <h3 id="dossier-work">Dune — Frank Herbert</h3>
+          <p id="dossier-overview" class="overview-p"></p>
+          <div class="mindblow-block">
+            <div class="section-kicker" style="margin-top:1.3rem;">3 Reasons It Will Blow Your Mind</div>
+            <ul id="dossier-mindblow" class="mindblow-list"></ul>
+          </div>
+          <div id="dossier-punks" class="tag-row"></div>
+        </div>
+
+        <div class="editorial-side">
+          <div class="quote-card">
+            <p id="dossier-quote" class="quote-text"></p>
+            <div id="dossier-author" class="quote-author"></div>
+          </div>
+          <div class="start-card">
+            <div class="section-kicker">Start Here — Reader &amp; Viewer Guide</div>
+            <div class="start-row"><span class="start-k">Read</span><span id="sh-read" class="start-v"></span></div>
+            <div class="start-row"><span class="start-k">Watch</span><span id="sh-watch" class="start-v"></span></div>
+            <div class="start-row"><span class="start-k">Vibe</span><span id="sh-vibe" class="start-v"></span></div>
+            <div class="start-row start-next"><span class="start-k">Next</span><span id="sh-next" class="start-v"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORLD-SPECIFIC INTERACTIVE MINI-GAME -->
+  <section id="game" class="section game-section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Interactive Simulation · <span id="game-tag">Survival</span></div>
+          <h2 id="game-title" class="section-title">Sandwalk & Thumper</h2>
+        </div>
+        <p id="game-hint" class="section-sub"></p>
+      </div>
+      <div id="game-host"></div>
+    </div>
+  </section>
+
+  <!-- GLOBAL SCI-FI ORIGIN ATLAS (INTERACTIVE MAP) -->
+  <section id="atlas" class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Across Every Continent</div>
+          <h2 class="section-title">The Global Sci-Fi Atlas</h2>
+        </div>
+        <p class="section-sub">Humanity imagined the stars from Syria to Japan, Bengal to Buenos Aires, Lagos to London. Select any glowing coordinate to open its story dossier.</p>
+      </div>
+      <div class="atlas-layout">
+        <div class="map-wrap">
+          <svg id="world-svg" class="world-svg" viewBox="0 0 1000 500" aria-label="Interactive global sci-fi origin map">
+            <!-- Graticule lines -->
+            <line class="map-graticule" x1="0" y1="125" x2="1000" y2="125" />
+            <line class="map-graticule" x1="0" y1="250" x2="1000" y2="250" />
+            <line class="map-graticule" x1="0" y1="375" x2="1000" y2="375" />
+            <line class="map-graticule" x1="250" y1="0" x2="250" y2="500" />
+            <line class="map-graticule" x1="500" y1="0" x2="500" y2="500" />
+            <line class="map-graticule" x1="750" y1="0" x2="750" y2="500" />
+
+            <!-- Stylized minimal architectural continent silhouettes -->
+            <!-- North America -->
+            <path class="map-land" d="M68,85 L145,58 L265,64 L322,112 L288,165 L235,192 L222,226 L186,214 L132,174 L84,132 Z" />
+            <!-- South America -->
+            <path class="map-land" d="M262,256 L332,258 L382,308 L354,382 L318,448 L292,422 L276,348 L244,292 Z" />
+            <!-- Europe -->
+            <path class="map-land" d="M462,82 L548,74 L582,118 L556,158 L484,162 L462,134 Z" />
+            <!-- Africa -->
+            <path class="map-land" d="M468,184 L558,182 L614,226 L596,314 L548,392 L506,368 L486,288 L452,238 Z" />
+            <!-- Asia -->
+            <path class="map-land" d="M582,78 L788,68 L896,118 L866,184 L816,222 L752,262 L674,242 L616,196 L576,144 Z" />
+            <!-- Japan arc -->
+            <path class="map-land" d="M846,156 L868,168 L860,196 L840,186 Z" />
+            <!-- UK -->
+            <path class="map-land" d="M468,108 L488,106 L486,126 L466,124 Z" />
+            <!-- Australia -->
+            <path class="map-land" d="M782,334 L882,326 L908,378 L862,422 L794,404 Z" />
+            <!-- Greenland -->
+            <path class="map-land" d="M342,42 L416,38 L404,76 L354,78 Z" />
+
+            <!-- Pins injected by app.js -->
+            <g id="atlas-pins"></g>
+          </svg>
+        </div>
+        <aside id="atlas-dossier" class="atlas-dossier"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHRONOLOGICAL TIMELINE -->
+  <section id="timeline" class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">From the First Book to the Horizon</div>
+          <h2 class="section-title">1,866 Years of Speculation</h2>
+        </div>
+        <p class="section-sub">Filter humanity’s landmarks by mood, geography, or lineage—and click any card to jump directly into its matching world and mini-game.</p>
+      </div>
+      <div id="timeline-filters" class="filter-bar"></div>
+      <div id="timeline-list" class="timeline-list"></div>
+    </div>
+  </section>
+
+  <!-- "-PUNK" TAXONOMY MATRIX -->
+  <section id="punks" class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Aesthetic Grammar</div>
+          <h2 class="section-title">The Atlas of -Punk Futures</h2>
+        </div>
+        <p class="section-sub">Click any punk style to shift the entire site’s palette, typography, and cinematic score to its closest world.</p>
+      </div>
+      <div id="punk-grid" class="punk-grid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER + HIDDEN GEMS STRIP -->
+  <footer>
+    <p>PARALLAX — Crafted as a living tribute to every writer, dreamer, composer & reader who looked at the sky and asked “What if?”</p>
+    <p style="margin-top:0.5rem;opacity:0.75;">Shortcuts: <strong>M</strong> score · <strong>G</strong> mini-game · Try typing <strong>42</strong> · Try the <strong>Konami Code ↑↑↓↓←→←→BA</strong></p>
+    <div class="secret-strip" aria-label="Hidden curiosities">
+      <button class="micro-gem" data-artifact="voyager">◉ 1977 Golden Disc</button>
+      <button class="micro-gem" data-artifact="unicorn">◇ Origami Unicorn</button>
+      <button class="micro-gem" data-artifact="laws">≡ Zeroth Plate</button>
+      <button class="micro-gem" data-artifact="solaris">≈ Solaris Wave</button>
+      <button class="micro-gem" data-artifact="kaguya">☽ Bamboo Moon</button>
+      <button class="micro-gem" data-artifact="hologram">◎ R2 Packet</button>
+      <button class="micro-gem" data-artifact="litany">◈ Gom Jabbar Box</button>
+      <button class="micro-gem" data-artifact="fortyTwo">✦ Babel 42</button>
+    </div>
+  </footer>
+
+  <!-- FLOATING ZIMMER COMPOSER DECK -->
+  <div class="composer-deck" aria-label="Hans-Zimmer procedural music player">
+    <button id="deck-play" class="deck-play" title="Play / Pause Score (M)">▶</button>
+    <div class="deck-info">
+      <span id="deck-title" class="deck-title">Arrakis Cathedral</span>
+      <span id="deck-meta" class="deck-meta">D Phrygian Dom. · 68 BPM</span>
+    </div>
+    <canvas id="viz-canvas" width="136" height="52"></canvas>
+    <div class="intensity-sel" role="group" aria-label="Score intensity">
+      <button class="int-btn" data-int="ambient">Amb</button>
+      <button class="int-btn active" data-int="score">Score</button>
+      <button class="int-btn" data-int="climax">Epic</button>
+    </div>
+  </div>
+
+  <!-- ARTIFACT / LOG MODAL -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
